@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:get_x/app/modules/product/view/product_view.dart';
+import 'package:get/get.dart';
+import 'package:get_x/app/routes/app_pages.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,11 +11,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Product App',
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: ProductView(),
+      initialRoute: AppRoutes.PRODUCT,
+      getPages: AppPages.pages,
     );
   }
 }

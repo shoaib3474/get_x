@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x/app/modules/product/controller/product_controller.dart';
+import 'package:get_x/app/routes/app_pages.dart';
 
 class ProductView extends StatelessWidget {
   final ProductController productController = Get.put(ProductController());
@@ -15,12 +16,13 @@ class ProductView extends StatelessWidget {
           itemCount: productController.products.length,
           itemBuilder: (context, index) {
             final product = productController.products[index];
-            return Card.filled(
-              child: ListTile(
-                leading: Text(product.id.toString()),
-                title: Text(product.name),
-                subtitle: Text('\$${product.price.toStringAsFixed(2)}'),
-              ),
+            return ListTile(
+              leading: Text(product.id.toString()),
+              title: Text(product.name),
+              subtitle: Text('\$${product.price.toStringAsFixed(2)}'),
+              onTap: () {
+                Get.toNamed(AppRoutes.PRODUCT_DETAIL, arguments: product);
+              },
             );
           },
         );
