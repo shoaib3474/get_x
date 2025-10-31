@@ -44,6 +44,7 @@ class CartView extends StatelessWidget {
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             );
           }),
+          const SizedBox(height: 20),
         ],
       ),
     );
