@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x/app/modules/product/controller/cart_controller.dart';
+import 'package:get_x/app/routes/app_pages.dart';
 
 class CartView extends StatelessWidget {
   final CartController cartCtrl = Get.find<CartController>();
@@ -45,6 +46,12 @@ class CartView extends StatelessWidget {
             );
           }),
           const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () {
+              Get.toNamed(AppRoutes.CHECK_OUT);
+            },
+            child: const Text('Checkout'),
+          ),
         ],
       ),
     );

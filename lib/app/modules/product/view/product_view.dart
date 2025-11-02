@@ -5,8 +5,8 @@ import 'package:get_x/app/modules/product/controller/product_controller.dart';
 import 'package:get_x/app/routes/app_pages.dart';
 
 class ProductView extends StatelessWidget {
-  final ProductController productController = Get.put(ProductController());
-  final CartController cartController = Get.put(CartController());
+  final ProductController productController = Get.find<ProductController>();
+  final CartController cartController = Get.find<CartController>();
 
   ProductView({super.key});
 
